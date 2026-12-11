@@ -77,6 +77,9 @@
 
       <div class="tach" title="Tachometer (live engine RPM)"><div id="tachFill"></div><div id="tachRedline"></div></div>
 
+      <h3>Engine animation <small>1/50 speed, throws and pistons phased by the real firing order</small></h3>
+      <canvas id="engineAnim" width="900" height="450"></canvas>
+
       <h3>Crank cycle (720° = 2 revolutions). Cursor = real crank angle at 1/50 speed; flash brightness = combustion load</h3>
       <canvas id="timeline" width="900" height="200"></canvas>
 
@@ -88,6 +91,7 @@
   <!-- Plain scripts (not modules) so the page works straight from file:// -->
   <script src="engines.js"></script>
   <script src="dsp.js"></script>
+  <script src="anim.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
