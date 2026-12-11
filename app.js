@@ -435,13 +435,13 @@ function frame(now) {
   const dt = Math.min(0.1, (now - lastFrame) / 1000);
   lastFrame = now;
   const s = liveState();
-  slowCrank = (slowCrank + ((s.running ? s.rpm : setRpm) * 6 * dt) / SLOW_MOTION) % 720; // rpm*6 = degrees per second
+  slowCrank = (slowCrank + (s.rpm * 6 * dt) / SLOW_MOTION) % 720; // rpm*6 = degrees per second
   glowStrength = s.running ? (s.cut ? 0.15 : 0.35 + 0.65 * s.load) : 0;
   updateTach(s.rpm);
   updateDriveUi();
   updateLiveStats(dt);
   drawTimeline(now);
-  drawEngineAnim($('engineAnim'), engine, slowCrank, s.running ? glowStrength : 0.6);
+  drawEngineAnim($('engineAnim'), engine, slowCrank, glowStrength);
   drawScope();
   requestAnimationFrame(frame);
 }
